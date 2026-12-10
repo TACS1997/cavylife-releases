@@ -1,0 +1,31 @@
+# CavyLife privacy policy
+
+Last updated: 10 December 2026
+
+CavyLife is a personal fasting, exercise and health log for Android. It has no accounts, no ads, no analytics and no servers of its own.
+
+## What the app stores
+
+Everything you log (fasts, meals, water, weight, workouts, medicines, blood sugar readings, photos and settings) is kept on your phone. Nobody else can see it.
+
+## When the app goes online
+
+- **Exercise photos:** downloaded from public image sites (wger, free-exercise-db, Wikimedia Commons, Flickr, Pixabay). Nothing about you is sent.
+- **Updates:** the app checks this GitHub repository for a newer version.
+- **Google Drive backup (optional, off by default):** if you turn it on, the app saves a copy of your data and photos to the hidden CavyLife app folder in **your own** Google Drive. It uses only the `drive.appdata` permission, which can see the CavyLife folder and nothing else in your Drive. The developer never receives this data. You can turn it off in Me → Backup, and remove the app's access at https://myaccount.google.com/permissions.
+
+## Health Connect (optional)
+
+If you allow it, CavyLife reads steps, sleep, weight, exercise and blood glucose from Health Connect to show them in the app. It does not write to Health Connect, and the data stays on your phone (and in your Drive backup if you turned that on).
+
+## Sharing and selling
+
+CavyLife does not share or sell your data, and does not use it for advertising.
+
+## Deleting your data
+
+Uninstalling the app deletes everything on the phone. Drive backups can be removed by deleting the app's data in Google Drive (Settings → Manage apps → CavyLife → Delete hidden app data).
+
+## Contact
+
+Open an issue at https://github.com/TACS1997/cavylife-releases/issues
