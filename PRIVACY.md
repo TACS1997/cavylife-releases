@@ -14,7 +14,7 @@ Everything you log (fasts, meals, water, weight, workouts, medicines, blood suga
 - **Updates:** the app checks this GitHub repository for a newer version.
 - **Google Drive backup (optional, off by default):** if you turn it on, the app saves a copy of your data and photos to the hidden CavyLife app folder in **your own** Google Drive. It uses only the `drive.appdata` permission, which can see the CavyLife folder and nothing else in your Drive. The developer never receives this data. You can turn it off in Me → Backup, and remove the app's access at https://myaccount.google.com/permissions.
 
-- **Feedback and bug reports (only when you send one):** Me → About → Give feedback sends what you typed, plus the app version and your phone's make, model and Android version, to the developer's private GitHub repository as an issue. Nothing else from the app is included, and nothing is sent unless you press Send.
+- **Feedback and bug reports (only when you send one):** Me → About → Give feedback sends what you typed, plus the app version and your phone's make, model and Android version, to the developer's private GitHub repository as an issue. A bug report also includes the technical crash reports (error stack traces) the app saved on your phone since the last report; these contain no personal data. Nothing else from the app is included, and nothing is sent unless you press Send.
 - **Food list:** built into the app; no food you log is sent anywhere.
 - **Barcode scanning (only when you scan one):** the barcode number is sent to Open Food Facts (world.openfoodfacts.org) to look up the product. Nothing else is sent with it. The scan itself runs on your phone through Google Play services.
 
