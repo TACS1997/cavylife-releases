@@ -16,6 +16,7 @@ Everything you log (fasts, meals, water, weight, workouts, medicines, blood suga
 
 - **Feedback and bug reports (only when you send one):** Me → About → Give feedback sends what you typed, plus the app version and your phone's make, model and Android version, to the developer's private GitHub repository as an issue. Nothing else from the app is included, and nothing is sent unless you press Send.
 - **Food list:** built into the app; no food you log is sent anywhere.
+- **Barcode scanning (only when you scan one):** the barcode number is sent to Open Food Facts (world.openfoodfacts.org) to look up the product. Nothing else is sent with it. The scan itself runs on your phone through Google Play services.
 
 ## Health Connect (optional)
 
