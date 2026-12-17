@@ -6,6 +6,8 @@ This repository is where CavyLife releases are published. The app checks it for 
 
 ## Download
 
+Requires Android 11 or newer.
+
 Get the latest APK from **[Releases → Latest](https://github.com/TACS1997/cavylife-releases/releases/latest)**, or download it directly: [CavyLife.apk](https://github.com/TACS1997/cavylife-releases/releases/latest/download/CavyLife.apk).
 
 ## Install on Android
@@ -23,6 +25,8 @@ The exact wording of these screens varies by phone maker and Android version.
 ## Updating
 
 The app tells you when a newer version is available here. You can also install a newer APK over the old one the same way; your data is kept.
+
+If Android says the app wasn't installed or conflicts with an existing package, the copy on your phone was signed with a different key and has to be uninstalled first. Uninstalling deletes its data, so back it up first (Me → Backup).
 
 ## Privacy
 
