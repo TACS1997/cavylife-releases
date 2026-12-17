@@ -1,6 +1,6 @@
 # CavyLife privacy policy
 
-Last updated: 11 December 2026
+Last updated: 17 December 2026
 
 CavyLife is a personal fasting, exercise and health log for Android. It has no accounts, no ads, no analytics and no servers of its own.
 
@@ -32,4 +32,4 @@ Uninstalling the app deletes everything on the phone. Drive backups can be remov
 
 ## Contact
 
-Open an issue at https://github.com/TACS1997/cavylife-releases/issues
+In the app, use Me → About → Give feedback. If the app won't open, or you'd rather not use it, open an issue at https://github.com/TACS1997/cavylife-releases/issues (issues there are public).
