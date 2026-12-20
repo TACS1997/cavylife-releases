@@ -5,7 +5,7 @@ export const MIN = 60_000, HOUR = 3_600_000, DAY = 86_400_000;
 
 export function emptyState() {
   return { version: 1, profile: null, goalMin: 720, fasts: [], drinks: [], weights: [], workouts: [], meals: [], measures: [],
-    toilet: [], owned: [], wear: {}, settings: {}, food: { profile: null, mine: [], recipes: [], recent: [], favs: [] } };
+    toilet: [], hunger: [], owned: [], wear: {}, boughtAt: {}, badgeDates: {}, settings: {}, food: { profile: null, mine: [], recipes: [], recent: [], favs: [] } };
 }
 
 /** Fills keys a backup might lack, keeping everything else (Android-only data survives a web round trip). */
@@ -74,12 +74,22 @@ export function foodTargets(s, now = Date.now()) {
   const tdee = rest * [1.2, 1.375, 1.55][Math.min(2, Math.max(0, fp.act || 0))];
   const factor = pr.mainGoal === 'LOSE_WEIGHT' ? 0.8 : pr.mainGoal === 'MUSCLE' ? 1.1 : 1;
   const floor = Math.max(rest, fp.sex === 'MALE' ? 1500 : 1200);
-  const kcal = fp.kcal ?? Math.round(Math.max(tdee * factor, floor) / 10) * 10;
+  const adjust = trendAdjust(s, now), kcal = fp.kcal ?? Math.round(Math.max(tdee * factor + adjust, floor) / 10) * 10;
   const p = Math.round(kg * (pr.mainGoal === 'MUSCLE' || fp.diet === 'HIGH_PROTEIN' ? 2 : 1.6));
   const fixed = fp.diet === 'KETO' ? 30 : fp.diet === 'LOW_CARB' ? 100 : null;
   let c, f;
   if (fixed != null) { c = fixed; f = Math.max(0, (kcal - p * 4 - c * 4) / 9); } else { f = kcal * 0.3 / 9; c = Math.max(0, (kcal - p * 4 - f * 9) / 4); }
-  return { kcal, p, c: Math.round(c), f: Math.round(f) };
+  return { kcal, p, c: Math.round(c), f: Math.round(f), adjust: fp.kcal == null ? adjust : 0 };
+}
+
+/** Calories nudged by the weight trend of the last 3 weeks (like trendAdjust in Food.kt). */
+export function trendAdjust(s, now = Date.now()) {
+  const goal = s.profile?.mainGoal, w = s.weights.filter((x) => x.at >= now - 21 * DAY && x.at <= now).sort((a, b) => a.at - b.at);
+  if (!goal || w.length < 3 || w.at(-1).at - w[0].at < 10 * DAY) return 0;
+  const perWeek = (w.at(-1).kg - w[0].kg) / ((w.at(-1).at - w[0].at) / (7 * DAY));
+  if (goal === 'LOSE_WEIGHT') return perWeek > -0.1 ? -150 : perWeek < -0.01 * w.at(-1).kg ? 150 : 0;
+  if (goal === 'MUSCLE') return perWeek < 0 ? 150 : perWeek > 0.5 ? -100 : 0;
+  return 0;
 }
 
 /** A food entry is [foodId, name, grams, kcal, protein, carbs, fat] (as on Android). */
