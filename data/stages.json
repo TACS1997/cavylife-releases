@@ -1,0 +1,110 @@
+{
+ "en": {
+  "names": [
+   "Fed",
+   "Blood sugar dropping",
+   "Using stored sugar",
+   "Fat burning",
+   "Ketones rising",
+   "Ketosis",
+   "Autophagy",
+   "Long fast",
+   "Extended fast"
+  ],
+  "desc": [
+   "Your body is digesting your last meal and using that energy.",
+   "Insulin and blood sugar are settling back down.",
+   "Your body is using the sugar stored in your liver (glycogen).",
+   "Stored sugar is running low, so fat burning ramps up.",
+   "Your liver starts making ketones from fat, an energy source for your brain. Levels are still low.",
+   "Ketones usually reach light ketosis (0.5 mmol/L) around now, sooner if you exercised. Fat is now a main fuel.",
+   "Cells step up their clean-up and recycling process.",
+   "Past 36 hours: this length should be supervised by a doctor. Keep up water and electrolytes.",
+   "Past 48 hours: please end your fast unless a doctor is supervising it."
+  ],
+  "muscles": {
+   "chest": "Chest",
+   "shoulders": "Shoulders",
+   "biceps": "Biceps",
+   "triceps": "Triceps",
+   "forearms": "Forearms",
+   "abdominals": "Abs",
+   "lats": "Lats",
+   "middle back": "Middle back",
+   "lower back": "Lower back",
+   "traps": "Traps",
+   "neck": "Neck",
+   "quadriceps": "Quads",
+   "hamstrings": "Hamstrings",
+   "glutes": "Glutes",
+   "calves": "Calves",
+   "adductors": "Adductors",
+   "abductors": "Abductors"
+  }
+ },
+ "pt": {
+  "names": [
+   "Alimentado",
+   "Açúcar no sangue a descer",
+   "A usar açúcar guardado",
+   "Queima de gordura",
+   "Cetonas a subir",
+   "Cetose",
+   "Autofagia",
+   "Jejum longo",
+   "Jejum prolongado"
+  ],
+  "desc": [
+   "O corpo está a digerir a última refeição e a usar essa energia.",
+   "A insulina e o açúcar no sangue estão a estabilizar.",
+   "O corpo está a usar o açúcar guardado no fígado (glicogénio).",
+   "O açúcar guardado está a acabar, por isso a queima de gordura aumenta.",
+   "O fígado começa a produzir cetonas a partir da gordura, uma fonte de energia para o cérebro. Os níveis ainda são baixos.",
+   "Por esta altura as cetonas costumam chegar à cetose leve (0,5 mmol/L), mais cedo se fizeste exercício. A gordura é agora um combustível principal.",
+   "As células aceleram a limpeza e reciclagem.",
+   "Mais de 36 horas: este jejum deve ser acompanhado por um médico. Mantém a água e os eletrólitos.",
+   "Mais de 48 horas: termina o jejum, a não ser que um médico o esteja a acompanhar."
+  ],
+  "muscles": {
+   "chest": "Peito",
+   "shoulders": "Ombros",
+   "biceps": "Bíceps",
+   "triceps": "Tríceps",
+   "forearms": "Antebraços",
+   "abdominals": "Abdominais",
+   "lats": "Dorsais",
+   "middle back": "Meio das costas",
+   "lower back": "Lombar",
+   "traps": "Trapézio",
+   "neck": "Pescoço",
+   "quadriceps": "Quadríceps",
+   "hamstrings": "Isquiotibiais",
+   "glutes": "Glúteos",
+   "calves": "Gémeos",
+   "adductors": "Adutores",
+   "abductors": "Abdutores"
+  }
+ },
+ "from": [
+  0,
+  240,
+  480,
+  720,
+  960,
+  1080,
+  1440,
+  2160,
+  2880
+ ],
+ "color": [
+  "#4A90D9",
+  "#2BB3A8",
+  "#4CAF50",
+  "#9CCC3C",
+  "#F2C12E",
+  "#F28C28",
+  "#E86AA6",
+  "#E8505B",
+  "#E8505B"
+ ]
+}
