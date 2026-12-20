@@ -1,5 +1,5 @@
 // Offline: the app files and data are cached on first visit; a new VERSION replaces the cache.
-const VERSION = 'cavylife-web-4';
+const VERSION = 'cavylife-web-5';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'logic.js', 'zip.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png',
   'data/stages.json', 'data/text.json', 'data/foods.json', 'data/exercises.json', 'data/meals.json', 'data/swaps.json', 'wardrobe.js', 'mealplan.js', 'brains.js', 'maker.js', 'fonts/rubik.ttf'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

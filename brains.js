@@ -169,7 +169,7 @@ export function drinkGroups(drinks, gap = 20) {
   const out = []; for (const d of [...drinks].sort((a, b) => a.at - b.at)) { const g = out.at(-1); if (g && d.at - g.at(-1).at <= gap * MIN) g.push(d); else out.push([d]); }
   return out;
 }
-/** Everything that happened between [from] and [to], oldest first: {at, k: fast_start|fast_end|meal|water|workout|weight|hunger|pee|poop, ref}. */
+/** Everything that happened between [from] and [to], oldest first: {at, k: fast_start|fast_end|meal|water|workout|weight|hunger, ref}. */
 export function dayEvents(s, from, to) {
   const ev = [], inside = (t) => t >= from && t < to;
   for (const f of s.fasts) { if (inside(f.start)) ev.push({ at: f.start, k: 'fast_start', ref: f }); if (f.end != null && inside(f.end)) ev.push({ at: f.end, k: 'fast_end', ref: f }); }
@@ -178,6 +178,5 @@ export function dayEvents(s, from, to) {
   for (const w of s.workouts) if (inside(w.start) && w.end != null && counts(w)) ev.push({ at: w.start, k: 'workout', ref: w });
   for (const w of s.weights) if (inside(w.at)) ev.push({ at: w.at, k: 'weight', ref: w });
   for (const h of s.hunger || []) if (inside(h.at)) ev.push({ at: h.at, k: 'hunger', ref: h });
-  for (const t of s.toilet || []) if (inside(t[1])) ev.push({ at: t[1], k: t[2] ? 'poop' : 'pee', ref: t });
   return ev.sort((a, b) => a.at - b.at);
 }

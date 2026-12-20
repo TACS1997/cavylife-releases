@@ -52,7 +52,7 @@ const T = {
     credits: 'Data and fonts', credits_text: 'Exercises: free-exercise-db (Unlicense). Foods: USDA FoodData Central (public domain), CIQUAL 2020 (CC BY 4.0), Open Food Facts (ODbL). Meal photos: Wikimedia Commons (each credited in meal-photos.txt). Font: Rubik (SIL Open Font License).',
     welcome: 'Welcome to CavyLife', welcome_text: 'Fasting, water, weight, food and workouts, with your cavy. Everything stays on this device.',
     begin: 'Begin', or_import: 'Or load a backup from the Android app', level: 'Level {1}', xp: '{1} of {2} XP to level {3}',
-    xp_how: 'XP: a fast 10 (+5 at its goal), a workout 10, a day at the water goal 3.', toilet: 'Bathroom', pee: 'Pee', poop: 'Poop', toilet_today: '{1} pee, {2} poop today',
+    xp_how: 'XP: a fast 10 (+5 at its goal), a workout 10, a day at the water goal 3.',
     delete_ask: 'Delete this?', note: 'Note', start: 'Start', end: 'End', kcal: 'kcal',
     wardrobe: 'Wardrobe', badges: 'Badges', badges_n: '{1} of {2}', wearing: 'Wearing', yours: 'Yours', or_level: 'or level {1}', original: 'Original', need_more: '{1} more carrots needed',
     buy_wear: 'Buy for {1} and wear', take_off: 'Take off', wear: 'Wear', swap: 'You already have this: {1}. Pick another for free:', carrots: 'Carrots',
@@ -99,7 +99,7 @@ const T = {
     credits: 'Dados e letra', credits_text: 'Exercícios: free-exercise-db (Unlicense). Comidas: USDA FoodData Central (domínio público), CIQUAL 2020 (CC BY 4.0), Open Food Facts (ODbL). Fotos das refeições: Wikimedia Commons (cada uma creditada em meal-photos.txt). Letra: Rubik (SIL Open Font License).',
     welcome: 'Bem-vindo ao CavyLife', welcome_text: 'Jejum, água, peso, comida e treinos, com o teu porquinho. Tudo fica neste aparelho.',
     begin: 'Começar', or_import: 'Ou carrega uma cópia da app Android', level: 'Nível {1}', xp: '{1} de {2} XP para o nível {3}',
-    xp_how: 'XP: um jejum 10 (+5 no objetivo), um treino 10, um dia com a meta de água 3.', toilet: 'Casa de banho', pee: 'Xixi', poop: 'Cocó', toilet_today: '{1} xixi, {2} cocó hoje',
+    xp_how: 'XP: um jejum 10 (+5 no objetivo), um treino 10, um dia com a meta de água 3.',
     delete_ask: 'Apagar isto?', note: 'Nota', start: 'Início', end: 'Fim', kcal: 'kcal',
     wardrobe: 'Guarda-roupa', badges: 'Conquistas', badges_n: '{1} de {2}', wearing: 'Vestido', yours: 'É teu', or_level: 'ou nível {1}', original: 'Original', need_more: 'Faltam {1} cenouras',
     buy_wear: 'Comprar por {1} e vestir', take_off: 'Tirar', wear: 'Vestir', swap: 'Já tens este: {1}. Escolhe outro de graça:', carrots: 'Cenouras',
@@ -150,10 +150,10 @@ const ICONS = {
   shirt: '<path d="M8.5 4L12 6l3.5-2 4.5 3.2-2.2 3.6H16V20H8v-9.2H6.2L4 7.2z"/>', sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   cart: '<path d="M3 4h2.5l2.2 10.5h10l2-7.5H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>', chev: '<path d="M9 5l7 7-7 7"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', ruler: '<path d="M4 16L16 4l4 4L8 20z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>',
-  door: '<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M4 21h16"/><circle cx="14.5" cy="12.5" r=".6"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
 };
 const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
-const evIcon = { fast_start: ['flame', ''], fast_end: ['check', ''], meal: ['food', 'food'], water: ['water', 'water'], workout: ['dumbbell', 'move'], weight: ['scale', 'body'], hunger: ['flame', 'move'], pee: ['water', 'water'], poop: ['door', ''] };
+const evIcon = { fast_start: ['flame', ''], fast_end: ['check', ''], meal: ['food', 'food'], water: ['water', 'water'], workout: ['dumbbell', 'move'], weight: ['scale', 'body'], hunger: ['flame', 'move'] };
 
 // ---------------- storage ----------------
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return L.normalize(s); } catch {} return L.emptyState(); }
@@ -350,7 +350,7 @@ function evLine(e) {
     fast_start: () => tx('tl_fast_start'), fast_end: () => `${tx('tl_fast_end')}, ${L.hm(L.lenMin(e.ref))}${L.reachedGoal(e.ref) ? `, ${tx('tl_goal_ok')}` : ''}`,
     meal: () => e.ref.foods?.map(entryName).join(', ') || e.ref.note || t('meal_k', Math.round(L.mealTotals([e.ref]).k)),
     water: () => t('water_n', e.ref.reduce((a, d) => a + d.ml, 0)), workout: () => `${e.ref.name || t('activities')[e.ref.activity] || t('workout')}, ${L.hm((e.ref.end - e.ref.start) / L.MIN)}`,
-    weight: () => `${tx('tl_weigh')}, ${num(e.ref.kg)} kg`, hunger: () => t('hunger_k'), pee: () => t('pee'), poop: () => t('poop'),
+    weight: () => `${tx('tl_weigh')}, ${num(e.ref.kg)} kg`, hunger: () => t('hunger_k'),
   }[e.k]();
   const act = { meal: `data-act="edit-meal" data-id="${e.ref.id}"`, water: `data-act="edit-drink" data-id="${e.ref?.[0]?.id}"`, weight: `data-act="edit-weight" data-at="${e.ref.at}"`,
     fast_start: `data-act="edit-fast" data-id="${e.ref.id}"`, fast_end: `data-act="edit-fast" data-id="${e.ref.id}"`, workout: `data-act="edit-workout" data-id="${e.ref.id}"` }[e.k];
@@ -358,10 +358,8 @@ function evLine(e) {
   return act ? `<button class="line" ${act}>${inner}</button>` : `<div class="line">${inner}</div>`;
 }
 function dayCard(now) {
-  const ev = B.dayEvents(S, L.startOfDay(now), now + 1).reverse(), today = S.toilet.filter((x) => L.dayKey(x[1]) === L.dayKey(now));
+  const ev = B.dayEvents(S, L.startOfDay(now), now + 1).reverse();
   return `<section class="card"><div class="head"><span class="badge-ic">${icon('clock')}</span><h3>${t('your_day')}</h3></div>
-    <div class="row"><span class="grow muted small">${t('toilet')}: ${t('toilet_today', today.filter((x) => !x[2]).length, today.filter((x) => x[2]).length)}</span>
-      <button class="chip" data-act="pee">${t('pee')}</button><button class="chip" data-act="poop">${t('poop')}</button></div>
     <div>${ev.length ? ev.map(evLine).join('') : `<p class="muted">${esc(tx('tl_nothing'))}</p>`}</div></section>`;
 }
 
@@ -644,6 +642,13 @@ function itemStatus(it, earned, lvl) {
   if (it.badge) { const b = Wd.BADGES.find((x) => x.id === it.badge); return `${t('badges')}: ${b ? badgeName(b) : ''}`; }
   return `${it.price} ${t('carrots').toLowerCase()}` + (Wd.LEVEL_ITEMS[it.id] ? `, ${t('or_level', Wd.LEVEL_ITEMS[it.id])}` : '');
 }
+/** The item card's own line: the carrot price as a badge, or what it is to you (wearing, yours, a badge's prize). */
+function itemTag(it, earned, lvl) {
+  const worn = S.wear[it.slot] === it.id, open = Wd.unlocked(S, it, earned, lvl);
+  if (worn || open || it.badge) return `<span class="tag ${worn ? 'on' : open ? 'own' : ''}">${worn ? icon('check') : ''}${esc(itemStatus(it, earned, lvl))}</span>`;
+  const lv = Wd.LEVEL_ITEMS[it.id];
+  return `<span class="tag price ${Wd.coins(S) >= it.price ? '' : 'short'}">${icon('carrot')}${it.price}</span>${lv ? `<span class="sub">${esc(t('or_level', lv))}</span>` : ''}`;
+}
 function wardrobePage() {
   if (!TX) return '<p class="muted">…</p>';
   const earned = Wd.earnedBadges(S), lvl = lvNow(), slots = [...Wd.SLOTS, 'BADGES'], names = [...tx('slot_names'), t('badges')];
@@ -657,14 +662,14 @@ function wardrobePage() {
         ${got ? icon('check') : b.secret ? '' : `<span class="muted small num">${v}/${b.target}</span>`}</div>`; }).join('')}</section>`;
   }
   return head + `<div class="grid" style="margin-top:12px">${Wd.ITEMS.filter((i) => i.slot === wtab).map((it) => `<button class="ex item ${S.wear[it.slot] === it.id ? 'worn' : ''}" data-act="item" data-id="${it.id}">
-    ${cavy('calm', { ...S.wear, [it.slot]: it.id })}<span><b>${esc(itemName(it))}</b><span class="sub">${esc(itemStatus(it, earned, lvl))}</span></span></button>`).join('')}</div>`;
+    ${cavy('calm', { ...S.wear, [it.slot]: it.id })}<span><b>${esc(itemName(it))}</b>${itemTag(it, earned, lvl)}</span></button>`).join('')}</div>`;
 }
 function itemSheet(id) {
   const it = Wd.ITEMS.find((i) => i.id === id), earned = Wd.earnedBadges(S), lvl = lvNow(), open = Wd.unlocked(S, it, earned, lvl);
   S.settings.tried = [...new Set([...(S.settings.tried || []), id])]; // trying on counts for the "Fashion lover" badge
   const worn = S.wear[it.slot] === id, canBuy = !open && it.price > 0 && !it.badge, money = Wd.coins(S);
   const tints = open && Wd.TINTABLE.has(id) ? `<div class="chips">${Wd.SWATCHES.map((c) => `<button type="button" class="swatch ${((S.settings.tints || {})[id] >>> 0) === c ? 'on' : ''}" style="background:${Wd.css(c)}" data-tint="${c}" aria-label="${Wd.css(c)}"></button>`).join('')}<button type="button" class="chip" data-tint="">${t('original')}</button></div>` : '';
-  ask(`<div class="hero"><div class="cavybig">${cavy('happy', { ...S.wear, [it.slot]: id })}</div><h2>${esc(itemName(it))}</h2><p class="muted">${esc(itemStatus(it, earned, lvl))}</p>
+  ask(`<div class="hero"><div class="cavybig">${cavy('happy', { ...S.wear, [it.slot]: id })}</div><h2>${esc(itemName(it))}</h2><div class="center-tag">${itemTag(it, earned, lvl)}</div>
     ${canBuy && money < it.price ? `<p class="muted small">${t('need_more', it.price - money)}</p>` : ''}</div>${tints}`,
   open || (canBuy && money >= it.price) ? () => { if (!open) Wd.buy(S, it); if (!(open && worn)) S.wear[it.slot] = id; else delete S.wear[it.slot]; save(); } : null,
   { okText: !open ? t('buy_wear', it.price) : worn ? t('take_off') : t('wear'), cancelText: t('close'), ready: (f) => f.querySelectorAll('[data-tint]').forEach((b) => (b.onclick = () => {
@@ -917,8 +922,6 @@ const acts = {
     <label>${t('note')}<input name="n" value="${esc(f.note || '')}"></label>${f.end != null ? `<button type="button" class="tonal" data-rate="1">${esc(tx('how_was_it'))}</button>` : ''}`, (v) => {
       const s = fromInput(v.s), en = v.e ? fromInput(v.e) : null; if (en != null && en <= s) return false; Object.assign(f, { start: s, goalMin: Math.round(+v.g * 60), note: v.n }); if (en != null) f.end = en; save();
     }, { del: () => { S.fasts = S.fasts.filter((x) => x !== f); S.hunger = (S.hunger || []).filter((h) => h.fastId !== f.id); save(); }, ready: (form) => form.querySelector('[data-rate]')?.addEventListener('click', () => { dlg.close(); rateSheet(f); }) }); },
-  pee: () => { S.toilet.push([L.newId(S.toilet.map((x) => ({ id: x[0] }))), Date.now(), false, 0]); save(); },
-  poop: () => { S.toilet.push([L.newId(S.toilet.map((x) => ({ id: x[0] }))), Date.now(), true, 0]); save(); },
   level: () => { const lv = L.levelOf(L.xp(S));
     const gifts = Object.entries(Wd.LEVEL_ITEMS).map(([id, at]) => { const it = Wd.ITEMS.find((i) => i.id === id), sw = (S.settings.levelSwaps || {})[id];
       return `<div class="line"><span class="ev">${icon(lv.n >= at ? 'check' : 'trophy')}</span><span class="grow">${t('level', at)}: ${esc(itemName(it))}${sw ? `, ${esc(itemName(Wd.ITEMS.find((i) => i.id === sw)))}` : ''}</span></div>`; }).join('');
