@@ -45,7 +45,7 @@ const T = {
     experience: 'Experience', exps: { NEW: 'New to it', SOME: 'Some', EXPERIENCED: 'A lot' }, usual_start: 'I usually start fasting at',
     coat: 'Coat', furs: { GINGER: 'Ginger', WHITE: 'White', BLACK_WHITE: 'Black and white', TRICOLOUR: 'Tricolour', NELITO: 'Nelito', OSCAR: 'Oscar' },
     settings: 'Settings', language: 'Language', water_goal: 'Water goal (ml, empty = from weight)', glass_ml: 'Glass size (ml)', max_fast: 'Longest goal (hours)',
-    coach_auto: 'The coach may suggest a new goal', train_days: 'Workouts a week',
+    coach_auto: 'The coach may suggest a new goal', screen_on: 'Keep the screen on during a workout', train_days: 'Workouts a week',
     backup: 'Backup', export: 'Save a backup', import: 'Load a backup', import_ok: 'Backup loaded.', import_bad: 'That file is not a CavyLife backup.',
     import_ask: 'Replace everything in this browser with this backup?', backup_note: 'Same file as the Android app: Me > Backup there loads it, and this page loads Android backups.',
     install: 'On iPhone', install_note: 'Open this page in Safari, tap Share, then "Add to Home Screen". Open CavyLife from that icon: it works offline and Safari keeps its data.',
@@ -92,7 +92,7 @@ const T = {
     experience: 'Experiência', exps: { NEW: 'Estou a começar', SOME: 'Alguma', EXPERIENCED: 'Muita' }, usual_start: 'Costumo começar o jejum às',
     coat: 'Pelagem', furs: { GINGER: 'Ruivo', WHITE: 'Branco', BLACK_WHITE: 'Preto e branco', TRICOLOUR: 'Tricolor', NELITO: 'Nelito', OSCAR: 'Oscar' },
     settings: 'Definições', language: 'Língua', water_goal: 'Meta de água (ml, vazio = pelo peso)', glass_ml: 'Tamanho do copo (ml)', max_fast: 'Objetivo mais longo (horas)',
-    coach_auto: 'O treinador pode sugerir um novo objetivo', train_days: 'Treinos por semana',
+    coach_auto: 'O treinador pode sugerir um novo objetivo', screen_on: 'Manter o ecrã ligado durante o treino', train_days: 'Treinos por semana',
     backup: 'Cópia de segurança', export: 'Guardar cópia', import: 'Carregar cópia', import_ok: 'Cópia carregada.', import_bad: 'Esse ficheiro não é uma cópia do CavyLife.',
     import_ask: 'Substituir tudo neste navegador por esta cópia?', backup_note: 'O mesmo ficheiro da app Android: lá, Eu > Cópia de segurança carrega-o, e esta página carrega cópias do Android.',
     install: 'No iPhone', install_note: 'Abre esta página no Safari, toca em Partilhar e depois em "Adicionar ao ecrã principal". Abre o CavyLife por esse ícone: funciona sem internet e o Safari guarda os dados.',
@@ -478,6 +478,7 @@ function meView() {
       <div class="row"><label class="grow">${t('max_fast')}<input name="maxFastH" type="number" inputmode="numeric" min="12" max="48" value="${maxFast() / 60}"></label>
       <label class="grow">${t('train_days')}<input name="trainDays" type="number" inputmode="numeric" min="1" max="7" value="${S.settings.trainDays || 3}"></label></div>
       <label class="chk"><input type="checkbox" name="autoAdjust" ${S.settings.autoAdjust !== false ? 'checked' : ''}> ${t('coach_auto')}</label>
+      <label class="chk"><input type="checkbox" name="screenOnWorkout" ${S.settings.screenOnWorkout !== false ? 'checked' : ''}> ${t('screen_on')}</label>
       <button class="fill">${t('save')}</button></form>
     <section class="card"><div class="head"><span class="badge-ic food">${icon('food')}</span><h3>${t('food_setup')}</h3><button class="tonal" data-act="food-setup">${t('edit')}</button></div>
       <p class="muted">${S.food.profile ? `${t('diets')[S.food.profile.diet] || ''}, ${L.foodTargets(S)?.kcal ?? '–'} kcal` : ''}</p>
@@ -866,6 +867,7 @@ function render() {
   nav.innerHTML = [['today', 'today'], ['progress', 'progress'], ['me', 'me']].map(([k, i]) => `<button class="${tab === k && !page ? 'on' : ''}" data-act="tab" data-k="${k}" aria-current="${tab === k && !page ? 'page' : 'false'}"><span class="pill">${icon(i)}</span>${t(k)}</button>`).join('');
   const pages = { wardrobe: wardrobePage, workout: workoutPage, maker: makerPage, info: infoPage, plan: planPage, library: libraryPage };
   view.innerHTML = page ? pages[page](now) : { today: todayView, progress: progressView, me: meView }[tab](now);
+  syncWake();
   scrollTo(0, keepScroll);
   if (focus === 'lib-q') { const q = view.querySelector('[data-act=lib-q]'); q?.focus(); q?.setSelectionRange(q.value.length, q.value.length); }
 }
@@ -880,6 +882,14 @@ setInterval(() => {
   const a = document.activeElement, typing = a && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA');
   if (++tick % 60 === 0 && !dlg.open && !typing && !page) render();
 }, 1000);
+// While a workout runs the screen stays on (setting shared with Android, on by default). The browser drops the lock when the page hides, so it is asked again on return.
+let wake = null;
+async function syncWake() {
+  const want = S.profile && S.settings.screenOnWorkout !== false && !!curW() && document.visibilityState === 'visible';
+  if (want && !wake && navigator.wakeLock) { try { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } catch {} }
+  if (!want && wake) { wake.release().catch(() => {}); wake = null; }
+}
+document.addEventListener('visibilitychange', syncWake);
 function beep() {
   try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.25, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.6); o.start(); o.stop(c.currentTime + 0.6); } catch {}
   navigator.vibrate?.([200, 100, 200]);
@@ -995,7 +1005,7 @@ document.addEventListener('submit', (e) => {
     Object.assign(S.profile, { cavyName: v.cavyName.trim() || 'Bolota', fur: v.fur, mainGoal: v.mainGoal, experience: v.experience, heightCm: +v.heightCm || S.profile.heightCm, targetKg: parseFloat(v.targetKg) || null, usualStartMin: hh * 60 + mm });
   }
   if (f === 'settings') {
-    S.settings.webLang = v.webLang; S.settings.waterTargetMl = +v.waterTargetMl || null; S.settings.glassMl = +v.glassMl || 250; S.settings.autoAdjust = !!v.autoAdjust;
+    S.settings.webLang = v.webLang; S.settings.waterTargetMl = +v.waterTargetMl || null; S.settings.glassMl = +v.glassMl || 250; S.settings.autoAdjust = !!v.autoAdjust; S.settings.screenOnWorkout = !!v.screenOnWorkout;
     S.settings.trainDays = Math.min(7, Math.max(1, +v.trainDays || 3)); S.settings.maxFastMin = Math.min(48, Math.max(12, +v.maxFastH || 48)) * 60; if (S.goalMin > S.settings.maxFastMin) S.goalMin = S.settings.maxFastMin;
   }
   sugCache = null; save(); if (f !== 'welcome') toast(t('saved')); else scrollTo(0, 0);
