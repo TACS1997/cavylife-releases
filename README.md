@@ -31,3 +31,5 @@ Your data stays on your phone. See the [privacy policy](PRIVACY.md) for what the
 ## Feedback
 
 Use **Me → About → Give feedback** in the app, or [open an issue](https://github.com/TACS1997/cavylife-releases/issues).
+
+**Support / Apoiar:** [Buy me a coffee / Pagar-me um café](https://buymeacoffee.com/tacs1997)
