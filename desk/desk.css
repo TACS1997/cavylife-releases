@@ -1,0 +1,60 @@
+/* Hallmark · v2.0.0 · shape: app screen · no theme dealt: CavyLife's own Hay system from ../app.css · scope: app · signature: the notes board in the phone's own colours beside the lists
+   critique: two regions, one accent; the tasks column is the narrower one because its rows are short */
+:root { --n1: #E57373; --n2: #FFB04A; --n3: #F2D34B; --n4: #7DBB74; --n5: #4DB6AC; --n6: #64A8E8; --n7: #A98BE0; --n8: #E88AB0; }
+html, body { overflow-x: clip; }
+body { max-width: 1360px; font-size: 16px; }
+button { min-height: 44px; padding: 8px 16px; }
+.icon-btn { width: 44px; height: 44px; flex: none; }
+#bar { display: flex; align-items: center; gap: 12px; padding: 14px 24px; }
+#bar img { width: 36px; height: 36px; }
+#bar h1 { font-size: 20px; flex: 1; }
+#state { color: var(--muted); font-size: 14px; text-align: right; }
+#state.bad { color: var(--bad); }
+#main { padding: 0 24px 40px; }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px; align-items: start; }
+.panel { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.tools { display: flex; gap: 8px; align-items: center; }
+.tools h2 { flex: 1; }
+.tools select { flex: 1; min-width: 0; } .tools input { flex: 2; min-width: 0; }
+input, select, textarea { min-height: 44px; font-size: 16px; }
+.rows { list-style: none; margin: 0; padding: 4px 0; background: var(--card); border-radius: var(--r-card); }
+.rows > li + li { border-top: 1px solid var(--line); }
+.task { display: flex; align-items: flex-start; gap: 4px; padding: 4px 8px; }
+.task.sub { padding-left: 40px; }
+.task .open { flex: 1; min-width: 0; display: block; text-align: left; border-radius: 12px; padding: 10px 8px; }
+.task .open:active, .note:active { transform: none; }
+.task .name { display: block; overflow-wrap: anywhere; }
+.task.done .name { text-decoration: line-through; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--muted); font-size: 14px; }
+.meta .late { color: var(--bad); }
+.clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.circle { width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 50%; display: grid; place-items: center; }
+.circle svg.i { width: 16px; height: 16px; stroke-width: 3; }
+.done .circle { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
+.star.on { color: var(--pri); } .star.on svg { fill: currentColor; }
+.star:not(.on) { color: var(--muted); }
+summary { cursor: pointer; padding: 10px 4px; border-radius: 12px; font-weight: 600; }
+.board { columns: 230px; column-gap: 14px; }
+.note { display: flex; flex-direction: column; gap: 6px; width: 100%; margin: 0 0 14px; padding: 14px 16px; border-radius: 18px; background: var(--tint, var(--card)); text-align: left; align-items: stretch; justify-content: flex-start; font-weight: 400; break-inside: avoid; }
+.note b { overflow-wrap: anywhere; font-weight: 600; }
+.note .body { white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; }
+.note .top { display: flex; gap: 8px; } .note .top b { flex: 1; min-width: 0; } .note svg.i { width: 18px; height: 18px; }
+.note img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; }
+.tag { background: var(--shade); border-radius: 8px; padding: 1px 8px; font-size: 13px; }
+.empty { color: var(--muted); padding: 24px 8px; }
+.wait { background: var(--card); border-radius: var(--r-card); min-height: 220px; }
+.sheet { background: var(--tint, var(--card)); }
+.sheet .field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 14px; min-width: 0; }
+.sheet textarea { min-height: 96px; resize: vertical; field-sizing: content; max-height: 50vh; }
+.sheet .title { font-size: 20px; font-weight: 600; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.itm { display: flex; align-items: center; gap: 6px; } .itm input[type=text] { flex: 1; min-width: 0; }
+.itm input[type=checkbox] { width: 22px; height: 22px; min-height: 0; flex: none; accent-color: var(--pri); }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dot { width: 44px; height: 44px; padding: 8px; border-radius: 50%; } .dot i { display: block; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--muted); background: var(--dot, var(--raise)); } .dot.on i { outline: 3px solid var(--ink); outline-offset: 1px; }
+.shots { display: flex; flex-wrap: wrap; gap: 8px; } .shots img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; }
+.gate { max-width: 34rem; margin: 8vh auto 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.gate img { width: 88px; }
+@media (hover: hover) { .task .open:hover, .icon-btn:hover, summary:hover { background: var(--tonal); } .note:hover { box-shadow: 0 0 0 2px var(--line); } }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } #bar, #main { padding-left: 16px; padding-right: 16px; } }
+.stack:empty { display: none; } .stack > .text { align-self: flex-start; }

@@ -7,6 +7,7 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => 
 // App files: cache first. Exercise photos (GitHub): cached once seen, so they show offline later.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).pathname.includes('/desk/')) return; // tasks and notes on the PC: always the newest
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
     if (r.ok && (new URL(e.request.url).origin === location.origin || e.request.url.includes('free-exercise-db'))) { const c = r.clone(); caches.open(VERSION).then((x) => x.put(e.request, c)); }
     return r;

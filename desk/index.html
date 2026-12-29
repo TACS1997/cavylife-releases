@@ -4,47 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CavyLife on the PC: test</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' blob: data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>CavyLife</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<style>
-  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; color: #2b2118; background: #fff6e5; }
-  button { font: inherit; padding: .6rem 1.2rem; border: 0; border-radius: .6rem; background: #7a4a12; color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
-  #out { white-space: pre-line; overflow-wrap: anywhere; }
-</style>
+<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
-<h1>CavyLife on the PC: test</h1>
-<p>This checks whether this page can read the copy CavyLife saves in your Google Drive. It only reads, and nothing leaves your browser.</p>
-<button id="go" disabled>Sign in with Google</button>
-<p id="out" role="status">Loading Google sign-in…</p>
-<script type="module">
-import { look } from './drive.js?v=1';
-const go = document.getElementById('go'), out = document.getElementById('out');
-const show = (t) => { out.textContent = t; go.disabled = false; };
-let client;
-go.onclick = () => { go.disabled = true; out.textContent = 'Waiting for Google…'; client.requestAccessToken(); };
-const s = document.createElement('script');
-s.src = 'https://accounts.google.com/gsi/client';
-s.onerror = () => { out.textContent = 'Google sign-in did not load. Is something blocking accounts.google.com?'; };
-s.onload = () => {
-  client = google.accounts.oauth2.initTokenClient({
-    client_id: '925608547605-bl16h9se0044244v6pijrooets1c04j9.apps.googleusercontent.com',
-    scope: 'https://www.googleapis.com/auth/drive.appdata',
-    error_callback: (e) => show('Sign-in did not finish: ' + (e.message || e.type)),
-    callback: async (r) => {
-      if (r.error) return show('Google said: ' + r.error + ' ' + (r.error_description || ''));
-      out.textContent = 'Reading…';
-      try {
-        const x = await look(r.access_token);
-        show(x.saved ? `It works.\nCopy saved: ${new Date(x.saved).toLocaleString()}\nTasks: ${x.tasks}, notes: ${x.notes}`
-          : `Signed in, but the phone's copy is not visible here.\nFiles this page can see: ${x.files}\nCheck that Google Drive saving is on in the app (Me > Backup), with this same Google account.`);
-      } catch (e) { show('Error: ' + e.message); }
-    },
-  });
-  show('');
-};
-document.head.append(s);
-</script>
+<header id="bar"></header>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="desk.js"></script>
 </body>
 </html>
