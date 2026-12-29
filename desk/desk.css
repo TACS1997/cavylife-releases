@@ -35,6 +35,7 @@ input, select, textarea { min-height: 44px; font-size: 16px; }
 .star.on { color: var(--pri); } .star.on svg { fill: currentColor; }
 .star:not(.on) { color: var(--muted); }
 summary { cursor: pointer; padding: 10px 4px; border-radius: 12px; font-weight: 600; }
+#tasks details h3 { padding: 12px 4px 6px; }
 .board { columns: 230px; column-gap: 14px; }
 .note { display: flex; flex-direction: column; gap: 6px; width: 100%; margin: 0 0 14px; padding: 14px 16px; border-radius: 18px; background: var(--tint, var(--card)); text-align: left; align-items: stretch; justify-content: flex-start; font-weight: 400; break-inside: avoid; }
 .note b { overflow-wrap: anywhere; font-weight: 600; }

@@ -128,8 +128,9 @@ function draw() {
   const at = document.activeElement?.dataset?.key;
   const l = L.open(s, view, now, day), done = L.completed(s, view, now);
   const rows = (x) => h('li', {}, row(x, day), s.tasks.filter((y) => y.p === x.id && (!y.ok || x.ok || y.ok > now - L.TICK_MS)).map((y) => row(y, day)));
+  const own = (x, l) => x.filter((y) => (s.lists.find((z) => z.id === y.l) || s.lists[0]) === l), byList = (x) => s.lists.map((l) => [l, own(x, l)]).filter(([, y]) => y.length); // starred, today and recent mix every list
   $('tasks').replaceChildren(l.length ? h('ul', { className: 'rows' }, l.map(rows)) : h('p', { className: 'empty' }, t('notasks')),
-    ...(done.length ? [h('details', { open: doneOpen, ontoggle: (e) => { doneOpen = e.target.open; } }, h('summary', {}, `${t('done')} (${done.length})`), h('ul', { className: 'rows' }, done.slice(0, 200).map((x) => h('li', {}, row(x, day)))))] : []));
+    ...(done.length ? [h('details', { open: doneOpen, ontoggle: (e) => { doneOpen = e.target.open; } }, h('summary', {}, `${t('done')} (${done.length})`), byList(done.slice(0, 200)).flatMap(([l, x]) => [view < 0 && h('h3', { className: 'small muted' }, `${listName(l)} (${own(done, l).length})`), h('ul', { className: 'rows' }, x.map((y) => h('li', {}, row(y, day, true))))]))] : []));
   const b = L.board(s, notes, q);
   $('notes').replaceChildren(b.length ? h('div', { className: 'board' }, b.map(card)) : h('p', { className: 'empty' }, t('nonotes')));
   if (at) document.querySelector(`[data-key="${at}"]`)?.focus();
@@ -144,12 +145,12 @@ function dayText(x, day) {
 const clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const tick = (id) => editTask(id, (x) => L.put(x, 'ok', x.ok ? null : Date.now()));
 
-function row(x, day) {
+function row(x, day, grouped) {
   const late = !x.ok && x.d && x.d < day, when = dayText(x, day), key = (k) => ({ 'data-key': k + x.id });
   return h('div', { className: `task${x.p ? ' sub' : ''}${x.ok ? ' done' : ''}` },
     h('button', { className: 'icon-btn', type: 'button', ariaLabel: `${t(x.ok ? 'untick' : 'tick')}: ${x.n}`, title: t(x.ok ? 'untick' : 'tick'), onclick: () => tick(x.id), ...key('t') }, h('span', { className: 'circle' }, x.ok ? icon('check') : null)),
     h('button', { className: 'open', type: 'button', onclick: () => task(x.id), ...key('o') }, h('span', { className: 'name' }, x.n), x.t && h('span', { className: 'muted small clip' }, x.t),
-      (when || view < 0) && h('span', { className: 'meta' }, when && h('span', { className: late ? 'late' : '' }, when), view < 0 && !x.p && h('span', {}, listName(s.lists.find((l) => l.id === x.l) || s.lists[0])))),
+      (when || (view < 0 && !grouped)) && h('span', { className: 'meta' }, when && h('span', { className: late ? 'late' : '' }, when), view < 0 && !grouped && !x.p && h('span', {}, listName(s.lists.find((l) => l.id === x.l) || s.lists[0])))),
     !x.p && h('button', { className: 'icon-btn star' + (x.s ? ' on' : ''), type: 'button', ariaLabel: `${t('star')}: ${x.n}`, title: t('star'), ariaPressed: String(!!x.s), onclick: () => editTask(x.id, (y) => L.put(y, 's', !y.s)), ...key('s') }, icon('star')));
 }
 
