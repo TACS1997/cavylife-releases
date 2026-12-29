@@ -21,6 +21,7 @@ input, select, textarea { min-height: 44px; font-size: 16px; }
 .rows > li + li { border-top: 1px solid var(--line); }
 .task { display: flex; align-items: flex-start; gap: 4px; padding: 4px 8px; }
 .task.sub { padding-left: 40px; }
+.note, .task .open { white-space: normal; } /* app.css keeps button text on one line */
 .task .open { flex: 1; min-width: 0; display: block; text-align: left; border-radius: 12px; padding: 10px 8px; }
 .task .open:active, .note:active { transform: none; }
 .task .name { display: block; overflow-wrap: anywhere; }
